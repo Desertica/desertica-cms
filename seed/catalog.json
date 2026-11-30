@@ -1206,6 +1206,16 @@
             "label": "ESNNA code of conduct",
             "path": "/conduct",
             "kind": "link"
+          },
+          {
+            "label": "Cancellation policy",
+            "path": "/cancellation",
+            "kind": "link"
+          },
+          {
+            "label": "Cookies policy",
+            "path": "/cookies",
+            "kind": "link"
           }
         ],
         "planTripLabel": "Plan your trip",
@@ -1265,6 +1275,16 @@
           {
             "label": "Código de conducta ESNNA",
             "path": "/conduct",
+            "kind": "link"
+          },
+          {
+            "label": "Política de cancelación",
+            "path": "/cancellation",
+            "kind": "link"
+          },
+          {
+            "label": "Política de cookies",
+            "path": "/cookies",
             "kind": "link"
           }
         ],
