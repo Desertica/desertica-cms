@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_blog_practical_infos",
+  "info": {
+    "displayName": "Datos prácticos",
+    "icon": "pinMap"
+  },
+  "options": {},
+  "attributes": {
+    "place": { "type": "string" },
+    "price": { "type": "string" },
+    "hours": { "type": "string" },
+    "howToGet": { "type": "string" },
+    "mapUrl": { "type": "string" }
+  }
+}

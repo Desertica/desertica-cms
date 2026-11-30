@@ -6,7 +6,7 @@ const LOCALES = ['en', 'es'] as const;
 type Locale = (typeof LOCALES)[number];
 
 /** Text that is a value, not copy: icons, routes, kinds and media addresses stay as they are. */
-const KEEP = new Set(['slug', 'key', 'icon', 'path', 'fragment', 'kind', 'imageUrl', 'posterUrl', 'webmUrl', 'mp4Url', 'planTripPath']);
+const KEEP = new Set(['slug', 'key', 'icon', 'path', 'fragment', 'kind', 'imageUrl', 'posterUrl', 'webmUrl', 'mp4Url', 'planTripPath', 'mapUrl']);
 /** Legal texts are written and reviewed by a person: pages never go to DeepL. */
 const NOT_TRANSLATED = new Set(['api::page.page']);
 const TEXT_TYPES = new Set(['string', 'text', 'richtext']);
@@ -168,7 +168,7 @@ export function registerTranslateRoute(strapi: Core.Strapi) {
 }
 
 /** Entries whose English version is written by DeepL from the Spanish one on every save. Pages (legal texts) are left out. */
-export const AUTO_TRANSLATE = ['api::tour.tour', 'api::destination.destination', 'api::blog-post.blog-post', 'api::product.product'];
+export const AUTO_TRANSLATE = ['api::tour.tour', 'api::destination.destination', 'api::blog-post.blog-post', 'api::blog-category.blog-category', 'api::blog-author.blog-author', 'api::product.product'];
 
 /** Saving the Spanish version, with DeepL set up, of a type that translates itself. English edits are overwritten: it is never typed by hand. */
 export const shouldAutoTranslate = (a: { uid: string; locale: unknown; hasKey: boolean }): boolean =>

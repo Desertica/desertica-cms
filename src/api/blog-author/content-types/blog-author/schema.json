@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "blog_authors",
+  "info": {
+    "singularName": "blog-author",
+    "pluralName": "blog-authors",
+    "displayName": "Blog — Autor",
+    "description": "People who sign blog articles: name, photo, role and a short bio."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "pluginOptions": { "i18n": { "localized": false } },
+      "type": "string",
+      "required": true
+    },
+    "photo": {
+      "pluginOptions": { "i18n": { "localized": false } },
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "role": {
+      "pluginOptions": { "i18n": { "localized": true } },
+      "type": "string"
+    },
+    "bio": {
+      "pluginOptions": { "i18n": { "localized": true } },
+      "type": "text"
+    }
+  }
+}

@@ -4,14 +4,16 @@ import { COMPONENT_FIELDS, CONTENT_TYPE_FIELDS, type FieldMeta } from './admin-e
 export const LOCALE_NAMES: Record<string, string> = { en: 'Inglés (en)', es: 'Español (es)' };
 
 const CM_UID = 'plugin::content-manager.content-types';
-const CM_CONFIG_VERSION = 22;
+const CM_CONFIG_VERSION = 23;
 
 type ListConfig = { fields: string[]; mainField?: string; sortBy?: string; sortOrder?: 'ASC' | 'DESC'; pageSize?: number };
 const LIST_CONFIGS: Record<string, ListConfig> = {
   // Sorted by the hidden `sortKey` (website page order, then section, then key; see src/sort-key.ts).
   'api::translation.translation': { fields: ['page', 'section', 'label', 'value'], mainField: 'label', sortBy: 'sortKey', sortOrder: 'ASC', pageSize: 50 },
   'api::media-slot.media-slot': { fields: ['page', 'section', 'description', 'image'], mainField: 'description', sortBy: 'sortKey', sortOrder: 'ASC', pageSize: 50 },
-  'api::blog-post.blog-post': { fields: ['title', 'publishedDate', 'featured'], mainField: 'title', sortBy: 'publishedDate', sortOrder: 'DESC' },
+  'api::blog-post.blog-post': { fields: ['title', 'section', 'publishedDate', 'featured'], mainField: 'title', sortBy: 'publishedDate', sortOrder: 'DESC' },
+  'api::blog-category.blog-category': { fields: ['title', 'slug', 'order'], mainField: 'title', sortBy: 'order', sortOrder: 'ASC' },
+  'api::blog-author.blog-author': { fields: ['name', 'role', 'photo'], mainField: 'name', sortBy: 'name', sortOrder: 'ASC' },
   'api::product.product': { fields: ['title', 'price', 'order'], mainField: 'title', sortBy: 'order', sortOrder: 'ASC' },
   'api::tour.tour': { fields: ['title', 'destination', 'featured', 'order'], mainField: 'title', sortBy: 'order', sortOrder: 'ASC' },
   'api::destination.destination': { fields: ['title', 'order', 'footerOrder'], mainField: 'title', sortBy: 'order', sortOrder: 'ASC' },
@@ -23,6 +25,7 @@ const LIST_CONFIGS: Record<string, ListConfig> = {
 const RELATION_MAIN_FIELDS: Record<string, Record<string, string>> = {
   'api::tour.tour': { destination: 'title' },
   'api::destination.destination': { tours: 'title' },
+  'api::blog-post.blog-post': { section: 'title', author: 'name', tours: 'title' },
 };
 
 const row = (...fields: Array<[string, number]>) => fields.map(([name, size]) => ({ name, size }));
@@ -63,12 +66,27 @@ export const EDIT_LAYOUTS: Record<string, Array<Array<{ name: string; size: numb
     row(['body', 12]),
     row(['heroImage', 12]),
   ],
+  // Same order as the article page: section and signature, title and lead, photo, text, practical info, linked tours.
   'api::blog-post.blog-post': [
     row(['title', 8], ['slug', 4]),
-    row(['publishedDate', 6], ['category', 4], ['featured', 2]),
+    row(['section', 4], ['author', 4], ['publishedDate', 4]),
     row(['excerpt', 12]),
+    row(['cover', 8], ['featured', 4]),
+    row(['coverCaption', 12]),
     row(['content', 12]),
-    row(['cover', 12]),
+    row(['practical', 12]),
+    row(['tours', 12]),
+    row(['highlight', 6], ['eventDate', 6]),
+  ],
+  'api::blog-category.blog-category': [
+    row(['title', 8], ['slug', 4]),
+    row(['description', 12]),
+    row(['order', 4]),
+  ],
+  'api::blog-author.blog-author': [
+    row(['name', 6], ['role', 6]),
+    row(['photo', 12]),
+    row(['bio', 12]),
   ],
   'api::product.product': [
     row(['title', 8], ['slug', 4]),
@@ -132,7 +150,8 @@ export const HIDDEN_FIELDS: Record<string, string[]> = {
   'api::tour.tour': ['imageUrl', 'galleryUrls', 'itineraryFileUrl', 'lead', 'paragraphs', 'expandedParagraphs', 'seoTitle', 'seoDescription'],
   'api::destination.destination': ['imageUrl'],
   'api::page.page': ['heroImageUrl', 'seoTitle', 'seoDescription'],
-  'api::blog-post.blog-post': ['coverUrl', 'seoDescription'],
+  // `category` (free text) is replaced by the `section` relation; kept as data.
+  'api::blog-post.blog-post': ['coverUrl', 'seoDescription', 'category'],
   'api::product.product': ['imageUrl'],
   'api::media-slot.media-slot': ['imageUrl', 'posterUrl', 'sortKey'],
   'api::translation.translation': ['sortKey'],
@@ -147,6 +166,8 @@ const READ_ONLY_FIELDS: Record<string, string[]> = {
   'api::tour.tour': ['slug'],
   'api::destination.destination': ['slug'],
   'api::blog-post.blog-post': ['slug'],
+  // The website gives some section slugs their own block on the blog front page.
+  'api::blog-category.blog-category': ['slug'],
   'api::product.product': ['slug'],
   'api::translation.translation': ['key', 'group', 'page', 'section', 'label', 'note', 'kind'],
   'api::media-slot.media-slot': ['key', 'page', 'section', 'description'],
@@ -171,6 +192,7 @@ const COMPONENT_MAIN_FIELDS: Record<string, string> = {
 export const COMPONENT_LAYOUTS: Record<string, Array<Array<{ name: string; size: number }>>> = {
   'shared.stop': [row(['image', 12]), row(['title', 12]), row(['body', 12]), row(['expandedBody', 12])],
   'shared.video': [row(['poster', 12]), row(['webm', 6], ['webmUrl', 6]), row(['mp4', 6], ['mp4Url', 6])],
+  'blog.practical-info': [row(['place', 6], ['price', 6]), row(['hours', 6], ['howToGet', 6]), row(['mapUrl', 12])],
   'theme.palette': [
     // Surfaces
     row(['background', 6], ['foreground', 6]),

@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "blog_categories",
+  "info": {
+    "singularName": "blog-category",
+    "pluralName": "blog-categories",
+    "displayName": "Blog — Sección",
+    "description": "Blog sections (Where to eat, Fun facts...). The website gives some slugs their own block on the blog front page."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "slug": {
+      "pluginOptions": { "i18n": { "localized": false } },
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "order": {
+      "pluginOptions": { "i18n": { "localized": false } },
+      "type": "integer",
+      "default": 1,
+      "min": 1
+    },
+    "title": {
+      "pluginOptions": { "i18n": { "localized": true } },
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "pluginOptions": { "i18n": { "localized": true } },
+      "type": "text"
+    }
+  }
+}
