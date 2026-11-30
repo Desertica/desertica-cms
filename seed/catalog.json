@@ -1193,12 +1193,12 @@
         ],
         "footerLegalLinks": [
           {
-            "label": "Terms",
+            "label": "Terms and conditions",
             "path": "/terms",
             "kind": "link"
           },
           {
-            "label": "Privacy",
+            "label": "Privacy policy",
             "path": "/privacy",
             "kind": "link"
           },
@@ -1263,12 +1263,12 @@
         ],
         "footerLegalLinks": [
           {
-            "label": "Términos",
+            "label": "Términos y condiciones",
             "path": "/terms",
             "kind": "link"
           },
           {
-            "label": "Privacidad",
+            "label": "Política de privacidad",
             "path": "/privacy",
             "kind": "link"
           },
@@ -2519,10 +2519,10 @@
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Terms"
+          "value": "Terms and conditions"
         },
         "es": {
-          "value": "Términos"
+          "value": "Términos y condiciones"
         }
       }
     },
@@ -2535,10 +2535,10 @@
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Privacy"
+          "value": "Privacy policy"
         },
         "es": {
-          "value": "Privacidad"
+          "value": "Política de privacidad"
         }
       }
     },
@@ -5170,12 +5170,12 @@
       "slug": "terms",
       "i18n": {
         "en": {
-          "title": "Terms",
+          "title": "Terms and conditions",
           "lead": "Terms of the reservation.",
           "body": ""
         },
         "es": {
-          "title": "Términos",
+          "title": "Términos y condiciones",
           "lead": "Términos de la reserva.",
           "body": ""
         }
@@ -5185,12 +5185,12 @@
       "slug": "privacy",
       "i18n": {
         "en": {
-          "title": "Privacy",
+          "title": "Privacy policy",
           "lead": "How we handle personal data.",
           "body": ""
         },
         "es": {
-          "title": "Privacidad",
+          "title": "Política de privacidad",
           "lead": "Tratamiento de datos personales.",
           "body": ""
         }
