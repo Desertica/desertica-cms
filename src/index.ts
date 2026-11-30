@@ -22,7 +22,7 @@ const PUBLIC_ACTIONS = [
   'api::tour.tour.find',
   'api::tour.tour.findOne',
   ...['site-setting', 'theme-setting', 'booking-setting', 'form-setting', 'navigation'].map((n) => `api::${n}.${n}.find`),
-  ...['translation', 'media-slot', 'page', 'blog-post', 'product'].flatMap((n) => [
+  ...['translation', 'media-slot', 'page', 'blog-post', 'blog-category', 'blog-author', 'product'].flatMap((n) => [
     `api::${n}.${n}.find`,
     `api::${n}.${n}.findOne`,
   ]),
@@ -110,6 +110,9 @@ const EDITOR_RIGHTS: Record<string, string[]> = {
   'api::destination.destination': ['create', 'read', 'update', 'publish'],
   'api::page.page': ['create', 'read', 'update', 'publish'],
   'api::blog-post.blog-post': ['create', 'read', 'update', 'delete', 'publish'],
+  'api::blog-author.blog-author': ['create', 'read', 'update', 'delete'],
+  // Sections are a fixed list the website knows by slug: renamed, never created or deleted here.
+  'api::blog-category.blog-category': ['read', 'update'],
   'api::product.product': ['create', 'read', 'update', 'delete', 'publish'],
   // Seeded rows the website looks up by key: edited, never created or deleted here.
   'api::translation.translation': ['read', 'update'],
@@ -134,6 +137,57 @@ async function restrictEditorRole(strapi: Core.Strapi) {
   await strapi.service('admin::role').assignPermissions(role.id, [...kept, ...explicit]);
   await store.set({ value: { done: true } });
   strapi.log.info(`[bootstrap] Editor role: ${explicit.length} content permission(s) set`);
+}
+
+/**
+ * `restrictEditorRole` runs once, so a content type added later (blog sections and authors) gets no Editor permission on an
+ * existing database. Adds the `EDITOR_RIGHTS` of every type the role has no permission on yet, with its full field list.
+ * A type an admin later configured by hand already has permissions and is left alone.
+ */
+async function grantEditorNewTypes(strapi: Core.Strapi) {
+  const role = await strapi.db.query('admin::role').findOne({ where: { code: 'strapi-editor' } });
+  if (!role) return;
+  const prefix = 'plugin::content-manager.explorer.';
+  const all: any[] = await strapi.db.query('admin::permission').findMany({ where: { role: role.id } });
+  const missing = Object.keys(EDITOR_RIGHTS).filter((subject) => strapi.contentTypes[subject as keyof typeof strapi.contentTypes] && !all.some((p) => p.subject === subject));
+  if (!missing.length) return;
+  const nested = (subject: string): string[] =>
+    strapi.service('admin::content-type').getNestedFields(strapi.contentTypes[subject as keyof typeof strapi.contentTypes], { components: strapi.components, nestingLevel: 15 });
+  const added = missing.flatMap((subject) =>
+    EDITOR_RIGHTS[subject]!.map((action) => ({
+      action: `${prefix}${action}`,
+      subject,
+      properties: { locales: [...LOCALES], ...(['create', 'read', 'update'].includes(action) ? { fields: nested(subject) } : {}) },
+      conditions: [],
+    })),
+  );
+  const kept = all.map(({ action, subject, properties, conditions }: any) => ({ action, subject, properties, conditions }));
+  await strapi.service('admin::role').assignPermissions(role.id, [...kept, ...added]);
+  strapi.log.info(`[bootstrap] Editor role: ${added.length} permission(s) added for ${missing.join(', ')}`);
+}
+
+/** The blog sections the website gives their own block to (by slug). Created once, when there is none; the team renames them. */
+export const BLOG_SECTIONS = [
+  { slug: 'fun-facts', en: 'Fun facts', es: 'Curiosidades' },
+  { slug: 'where-to-eat', en: 'Where to eat', es: 'Dónde comer' },
+  { slug: 'travel-tips', en: 'Travel tips', es: 'Consejos de viaje' },
+  { slug: 'stories', en: 'Stories', es: 'Historias' },
+  { slug: 'events', en: 'Events', es: 'Eventos' },
+  { slug: 'news', en: 'News', es: 'Noticias' },
+];
+
+async function ensureBlogSections(strapi: Core.Strapi) {
+  if (await strapi.documents('api::blog-category.blog-category' as any).count({ locale: 'en' })) return;
+  await seedLocalized(
+    strapi,
+    'api::blog-category.blog-category',
+    BLOG_SECTIONS.map((section, index) => ({
+      base: { slug: section.slug, order: index + 1 },
+      i18n: { en: { title: section.en }, es: { title: section.es } },
+      publish: false,
+    })),
+  );
+  strapi.log.info(`[bootstrap] ${BLOG_SECTIONS.length} blog sections created`);
 }
 
 /**
@@ -402,6 +456,11 @@ export default {
       strapi.log.error(`[bootstrap] editor role failed: ${(error as Error).message}`);
     }
     try {
+      await grantEditorNewTypes(strapi);
+    } catch (error) {
+      strapi.log.error(`[bootstrap] editor permissions for new types failed: ${(error as Error).message}`);
+    }
+    try {
       await fillEditorFields(strapi);
     } catch (error) {
       strapi.log.error(`[bootstrap] editor fields failed: ${(error as Error).message}`);
@@ -472,6 +531,11 @@ export default {
       await removeMovedLegalPages(strapi);
     } catch (error) {
       strapi.log.error(`[bootstrap] legal page removal failed (boot continues): ${(error as Error).message}`);
+    }
+    try {
+      await ensureBlogSections(strapi);
+    } catch (error) {
+      strapi.log.error(`[bootstrap] blog sections failed (boot continues): ${(error as Error).message}`);
     }
   },
 };

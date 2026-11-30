@@ -1107,12 +1107,12 @@
         "assurances": [
           {
             "icon": "lucideCalendar",
-            "title": "Book now, pay later:",
-            "body": "Secure your spot"
+            "title": "Book with a deposit:",
+            "body": "Pay part today and the rest on the day of the tour"
           },
           {
             "icon": "lucideClock",
-            "title": "Free cancellation:",
+            "title": "Free date change:",
             "body": "Up to 24 hours before the tour"
           },
           {
@@ -1126,12 +1126,12 @@
         "assurances": [
           {
             "icon": "lucideCalendar",
-            "title": "Reserva ahora, paga después:",
-            "body": "Asegura tu lugar"
+            "title": "Reserva con un adelanto:",
+            "body": "Paga una parte hoy y el resto el día del tour"
           },
           {
             "icon": "lucideClock",
-            "title": "Cancelación gratis:",
+            "title": "Cambio de fecha gratis:",
             "body": "Hasta 24 horas antes del tour"
           },
           {
@@ -1193,18 +1193,28 @@
         ],
         "footerLegalLinks": [
           {
-            "label": "Terms",
+            "label": "Terms and conditions",
             "path": "/terms",
             "kind": "link"
           },
           {
-            "label": "Privacy",
+            "label": "Privacy policy",
             "path": "/privacy",
             "kind": "link"
           },
           {
             "label": "ESNNA code of conduct",
             "path": "/conduct",
+            "kind": "link"
+          },
+          {
+            "label": "Cancellation policy",
+            "path": "/cancellation",
+            "kind": "link"
+          },
+          {
+            "label": "Cookies policy",
+            "path": "/cookies",
             "kind": "link"
           }
         ],
@@ -1253,18 +1263,28 @@
         ],
         "footerLegalLinks": [
           {
-            "label": "Términos",
+            "label": "Términos y condiciones",
             "path": "/terms",
             "kind": "link"
           },
           {
-            "label": "Privacidad",
+            "label": "Política de privacidad",
             "path": "/privacy",
             "kind": "link"
           },
           {
             "label": "Código de conducta ESNNA",
             "path": "/conduct",
+            "kind": "link"
+          },
+          {
+            "label": "Política de cancelación",
+            "path": "/cancellation",
+            "kind": "link"
+          },
+          {
+            "label": "Política de cookies",
+            "path": "/cookies",
             "kind": "link"
           }
         ],
@@ -2499,10 +2519,10 @@
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Terms"
+          "value": "Terms and conditions"
         },
         "es": {
-          "value": "Términos"
+          "value": "Términos y condiciones"
         }
       }
     },
@@ -2515,10 +2535,10 @@
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Privacy"
+          "value": "Privacy policy"
         },
         "es": {
-          "value": "Privacidad"
+          "value": "Política de privacidad"
         }
       }
     },
@@ -3819,22 +3839,6 @@
       }
     },
     {
-      "key": "tour.payLater",
-      "group": "tour",
-      "page": "tour-detail",
-      "section": "booking-form",
-      "label": "Tour booking form — \"Pay later\" payment option",
-      "kind": "short",
-      "i18n": {
-        "en": {
-          "value": "Book now, pay later"
-        },
-        "es": {
-          "value": "Reserva ahora, paga después"
-        }
-      }
-    },
-    {
       "key": "tour.shared",
       "group": "tour",
       "page": "tour-detail",
@@ -4047,14 +4051,14 @@
       "group": "tour",
       "page": "tour-detail",
       "section": "assurances",
-      "label": "Tour booking assurance — Pay later (title)",
+      "label": "Tour booking assurance — Deposit (title)",
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Book now, pay later:"
+          "value": "Book with a deposit:"
         },
         "es": {
-          "value": "Reserva ahora, paga después:"
+          "value": "Reserva con un adelanto:"
         }
       }
     },
@@ -4067,10 +4071,10 @@
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Secure your spot"
+          "value": "Pay part today and the rest on the day of the tour"
         },
         "es": {
-          "value": "Asegura tu lugar"
+          "value": "Paga una parte hoy y el resto el día del tour"
         }
       }
     },
@@ -4083,10 +4087,10 @@
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Free cancellation:"
+          "value": "Free date change:"
         },
         "es": {
-          "value": "Cancelación gratis:"
+          "value": "Cambio de fecha gratis:"
         }
       }
     },
@@ -4651,6 +4655,70 @@
       }
     },
     {
+      "key": "booking.depositTitle",
+      "group": "booking",
+      "page": "booking",
+      "section": "flow",
+      "label": "Booking — Deposit option title ({percent} = deposit %)",
+      "kind": "short",
+      "i18n": {
+        "en": {
+          "value": "Book with {percent}% today"
+        },
+        "es": {
+          "value": "Reserva con el {percent} % hoy"
+        }
+      }
+    },
+    {
+      "key": "booking.depositRest",
+      "group": "booking",
+      "page": "booking",
+      "section": "flow",
+      "label": "Booking — Deposit option, what is left ({balance})",
+      "kind": "short",
+      "i18n": {
+        "en": {
+          "value": "The rest ({balance}) is paid on the day of the tour."
+        },
+        "es": {
+          "value": "El resto ({balance}) se paga el día del tour."
+        }
+      }
+    },
+    {
+      "key": "booking.depositOption",
+      "group": "booking",
+      "page": "booking",
+      "section": "flow",
+      "label": "Booking — Deposit option in one line ({percent}, {deposit}, {balance})",
+      "kind": "short",
+      "i18n": {
+        "en": {
+          "value": "Book with {percent}% today ({deposit}) and pay the rest ({balance}) on the day of the tour"
+        },
+        "es": {
+          "value": "Reserva con el {percent} % hoy ({deposit}) y paga el resto ({balance}) el día del tour"
+        }
+      }
+    },
+    {
+      "key": "booking.cancellationShort",
+      "group": "booking",
+      "page": "booking",
+      "section": "flow",
+      "label": "Booking — Cancellation summary (same rule as the legal policy; the [link] opens it)",
+      "kind": "long",
+      "i18n": {
+        "en": {
+          "value": "No refunds if you cancel, including the deposit. You can change the date for free up to 24 h before the tour; after that, no changes. If the tour can’t run because of the weather, an order from the authorities or the operator, you get a 100% refund or a new date. [Read the full policy]"
+        },
+        "es": {
+          "value": "Sin reembolsos si cancelas, tampoco del adelanto. Puedes cambiar la fecha gratis hasta 24 h antes del tour; después ya no hay cambios. Si el tour no sale por clima, orden de una autoridad o causa del operador, te devolvemos el 100 % o te damos otra fecha. [Ver la política completa]"
+        }
+      }
+    },
+    {
       "key": "booking.holdNote",
       "group": "booking",
       "page": "booking",
@@ -5102,12 +5170,12 @@
       "slug": "terms",
       "i18n": {
         "en": {
-          "title": "Terms",
+          "title": "Terms and conditions",
           "lead": "Terms of the reservation.",
           "body": ""
         },
         "es": {
-          "title": "Términos",
+          "title": "Términos y condiciones",
           "lead": "Términos de la reserva.",
           "body": ""
         }
@@ -5117,12 +5185,12 @@
       "slug": "privacy",
       "i18n": {
         "en": {
-          "title": "Privacy",
+          "title": "Privacy policy",
           "lead": "How we handle personal data.",
           "body": ""
         },
         "es": {
-          "title": "Privacidad",
+          "title": "Política de privacidad",
           "lead": "Tratamiento de datos personales.",
           "body": ""
         }

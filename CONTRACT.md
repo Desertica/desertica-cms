@@ -10,7 +10,7 @@ Todos publicos (rol Public), lectura con `?locale=en|es` y paginacion `paginatio
 | --- | --- | --- |
 | GET | `/api/destinations`, `/api/tours` | catalogo, orden por `order:asc` |
 | GET | `/api/translations` | textos de interfaz, orden `key:asc` |
-| GET | `/api/media-slots`, `/api/pages`, `/api/blog-posts`, `/api/products` | imagenes, paginas legales/hubs, blog, productos |
+| GET | `/api/media-slots`, `/api/pages`, `/api/blog-posts`, `/api/blog-categories`, `/api/products` | imagenes, paginas legales/hubs, blog y sus secciones, productos |
 | GET | `/api/site-setting` | contacto, redes, marca, imagen para compartir |
 | GET | `/api/theme-setting`, `/api/booking-setting`, `/api/form-setting`, `/api/navigation` | tema, valores iniciales y garantias de la reserva, limites de formularios, menus (`booking-setting` y `navigation` son localizados: se leen con `?locale=`; `site-setting`, `theme-setting` y `form-setting` no) |
 
@@ -37,7 +37,7 @@ Single types (corchetes sin codificar):
 /api/navigation?locale=es&populate[headerLinks]=true&populate[footerBrandLinks]=true&populate[footerLegalLinks]=true
 ```
 
-Otras colecciones: `destinations` -> `populate[image]`; `media-slots` -> `image`, `video`, `poster`; `pages` -> `heroImage`; `blog-posts` -> `cover`; `products` -> `image`, `gallery`.
+Otras colecciones: `destinations` -> `populate[image]`; `media-slots` -> `image`, `video`, `poster`; `pages` -> `heroImage`; `blog-posts` -> `cover`, `section` (solo `slug`), `author` (+ `photo`), `tours` (solo `slug`), `practical`; `products` -> `image`, `gallery`.
 
 ## Tipos de contenido
 
@@ -50,7 +50,9 @@ Localizados = un valor por idioma (`en` por defecto, `es`). El resto se sincroni
 | `translation` | `key`, `group`, `page`, `section`, `label`, `note`, `kind` (`short`/`long`) | `value` |
 | `media-slot` | `key`, `page`, `section`, `description`, `image`, `imageUrl`, `video`, `videoUrl`, `videoWebmUrl`, `poster`, `posterUrl` | `alt` |
 | `page` | `slug`, `heroImage`, `heroImageUrl` | `title`, `lead`, `body` (Markdown), `seoTitle`, `seoDescription` |
-| `blog-post` | `slug`, `publishedDate`, `cover`, `coverUrl`, `featured` | `title`, `category`, `excerpt`, `content` (Markdown), `seoDescription` |
+| `blog-post` | `slug`, `publishedDate`, `eventDate`, `cover`, `coverUrl`, `featured`; relaciones `section` (blog-category), `author` (blog-author), `tours` | `title`, `excerpt`, `content` (Markdown), `coverCaption`, `highlight`, `practical` (`blog.practical-info`: `place`, `price`, `hours`, `howToGet`, `mapUrl`), `seoDescription`; `category` (texto libre) queda oculto y la web ya no lo lee |
+| `blog-category` | `slug`, `order` | `title`, `description` |
+| `blog-author` | `name`, `photo` | `role`, `bio` |
 | `product` | `slug`, `order`, `price`, `featured`, `image`, `imageUrl`, `gallery` | `title`, `description`, `details` (Markdown) |
 | `site-setting` (single) | `email`, `phone`, `phone2` (telefono secundario, opcional, mismo formato; reemplaza a `whatsapp2`), `whatsapp` (solo digitos), `whatsapp2` (**obsoleto**: oculto y sin uso; su valor se copio una vez a `phone2`), `instagram`, `facebook`, `tiktok`, `youtube`, `linkedin`, `google`, `tripadvisor`, `showInstagram`, `showFacebook`, `showTiktok`, `showYoutube`, `showLinkedin`, `showGoogle`, `showTripadvisor` (booleanos, `false` por defecto: la web muestra una red solo si su interruptor esta activo Y la URL no esta vacia), `brandName`, `legalYear`, `shareImage`, `shareImageUrl`, `placeholderImage` (imagen de relleno cuando una foto falta o no carga; se siembra una gris con icono de foto) | - |
 | `theme-setting` (single) | `light`, `dark` (`theme.palette`), `fontSans`, `fontHeading` (enum: `radio-canada`, `inter`, `poppins`, `montserrat`, `dm-sans`, `playfair-display`, `lora`, `merriweather`, `system`), `radius` (enum: `none`, `small`, `medium`, `large`, `full`), `headerSize` (enum: `compact`, `standard`, `tall`), `introEnabled`, `introAccent` (hex), `introRestScale`, `introFailsafeMs` | - |
@@ -145,3 +147,11 @@ Webhook opcional de publicacion para invalidar caches: ver `docs/WEBHOOKS.md`.
 - `shared.feature.icon` es una enumeración: `lucideUsers`, `lucideLanguages`, `lucideCar`, `lucideWind`, `lucideCalendar`, `lucideClock`, `lucideCircleDollarSign`, `lucideMapPin`, `lucideCamera`, `lucideSun`, `lucideMoon`, `lucideShieldCheck`, `lucideHeart`, `lucideStar`, `lucideMountain`, `lucideWaves`, `lucideDroplets`, `lucideBackpack`, `lucideGlasses`, `lucideShirt`, `lucideUtensils`, `lucideBus`, `lucideCheck`, `lucideInfo`, `lucideCompass`, `lucideTent`, `lucideBinoculars`, `lucideBadgeCheck`. La web debe registrar todos.
 - `imageUrl`, `galleryUrls`, `itineraryFileUrl` y los demás `*Url` de imagen siguen en la API pero ya no se editan en el panel.
 - La vista previa se firma con `FORMS_PROXY_SECRET` (antes `PREVIEW_SECRET`); el esquema `<exp>:<ruta>` no cambia.
+
+## Blog: secciones, autores y relaciones
+
+- Secciones (`blog-category`): se siembran una vez (`ensureBlogSections`, si no hay ninguna) con los slugs `fun-facts`, `where-to-eat`, `travel-tips`, `stories`, `events`, `news`. La web da bloque propio en la portada a `fun-facts` (cifra `highlight` en grande), `where-to-eat` (tarjetas con `practical`), `events` (agenda por `eventDate`, solo futuras) y `news` (cintillo "Noticias"). El Editor solo las lee y renombra; el slug es fijo.
+- Las relaciones de Strapi 5 son **por idioma** y la traducción automática (DeepL) no las copia al inglés: la web toma `section`, `author` y `tours` de la versión que las tenga (primero `en`, luego `es`).
+- `featured`: el destacado más reciente es la nota principal de la portada del blog.
+- `restrictEditorRole` corre una sola vez; `grantEditorNewTypes` da al Editor los permisos de `EDITOR_RIGHTS` de los tipos nuevos (secciones, autores) en bases ya existentes.
+

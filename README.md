@@ -72,7 +72,9 @@ Usa una base de pruebas o local: crea y borra un token de API temporal, y el log
 | `translation` | si | no | no localizados: `key`, `group`, `page`, `section`, `label`, `note`, `kind` (`short`/`long`); localizado: `value` (cadenas de interfaz de `src/locales/{en,es}.json`, sin las claves de tours y destinos) |
 | `media-slot` | si | no | no localizados: `key`, `page`, `section`, `description`, `image`/`imageUrl`, `video`/`videoUrl`/`videoWebmUrl`, `poster`/`posterUrl`; localizado: `alt` |
 | `page` | si | si | no localizados: `slug`, `heroImage`, `heroImageUrl`; localizados: `title`, `lead`, `body` (Markdown), `seoTitle`, `seoDescription` |
-| `blog-post` | si | si | no localizados: `slug`, `publishedDate`, `cover`, `coverUrl`, `featured`; localizados: `title`, `category`, `excerpt`, `content` (Markdown), `seoDescription` |
+| `blog-post` | si | si | no localizados: `slug`, `publishedDate`, `eventDate`, `cover`, `coverUrl`, `featured`; relaciones `section`, `author`, `tours`; localizados: `title`, `excerpt`, `content` (Markdown), `coverCaption`, `highlight`, `practical`, `seoDescription` (`category` oculto) |
+| `blog-category` | no | si | `slug`, `order`; localizados: `title`, `description` |
+| `blog-author` | no | si | `name`, `photo`; localizados: `role`, `bio` |
 | `product` | si | si | no localizados: `slug`, `order`, `price`, `featured`, `image`, `imageUrl`, `gallery`; localizados: `title`, `description`, `details` (Markdown) |
 
 Las imagenes pueden venir de `imageUrl`/`galleryUrls`/`itineraryFileUrl` (URLs externas, p. ej. Unsplash) o de los campos media (`image`, `gallery`, `itineraryFile`, `itinerary[].image`, `videos[].poster/webm/mp4`) subidos a la libreria de medios; la app debe preferir el media si existe.
@@ -105,7 +107,7 @@ Para resembrar, borrar `.tmp/data.db` (solo desarrollo) y reiniciar.
 
 ## Permisos publicos
 
-El rol Public solo recibe: `destination` find/findOne, `tour` find/findOne, `site-setting`, `theme-setting`, `booking-setting`, `form-setting` y `navigation` find y find/findOne de `translation`, `media-slot`, `page`, `blog-post` y `product`. Las altas (`create`) tienen limite por IP (`global::rate-limit`): 10 reservas y 5 mensajes cada 10 minutos (en memoria, por instancia).
+El rol Public solo recibe: `destination` find/findOne, `tour` find/findOne, `site-setting`, `theme-setting`, `booking-setting`, `form-setting` y `navigation` find y find/findOne de `translation`, `media-slot`, `page`, `blog-post`, `blog-category`, `blog-author` y `product`. Las altas (`create`) tienen limite por IP (`global::rate-limit`): 10 reservas y 5 mensajes cada 10 minutos (en memoria, por instancia).
 
 ## Consumo desde Angular
 
