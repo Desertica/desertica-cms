@@ -166,7 +166,6 @@ export const CONTENT_TYPE_FIELDS: Record<string, Fields> = {
     dark: f('Colores del tema oscuro', 'Se aplican cuando el visitante usa el modo oscuro.'),
     fontSans: f('Tipo de letra del texto', 'Radio Canada = el actual. Inter, Poppins, Montserrat y DM Sans = sans-serif limpio. Playfair Display, Lora y Merriweather = con serifa. System = la del dispositivo del visitante.'),
     fontHeading: f('Tipo de letra de los títulos', 'Mismas opciones que el texto. Una letra con serifa en los títulos y sans-serif en el texto da un aspecto editorial.'),
-    radius: f('Redondeo de esquinas', 'none = cuadradas, small = apenas suaves, medium = el actual, large = muy redondeadas, full = botones en forma de píldora.'),
     headerSize: f('Altura de la barra superior', 'compact = baja, standard = normal, tall = alta.'),
     introEnabled: f('Mostrar animación de entrada', 'Muestra la animación del logo en la primera visita.'),
     introAccent: f('Color de la animación', COLOR),

@@ -132,7 +132,7 @@ export const EDIT_LAYOUTS: Record<string, Array<Array<{ name: string; size: numb
   ],
   'api::theme-setting.theme-setting': [
     row(['fontSans', 6], ['fontHeading', 6]),
-    row(['radius', 6], ['headerSize', 6]),
+    row(['headerSize', 6]),
     row(['light', 12]),
     row(['dark', 12]),
     row(['introEnabled', 6], ['introAccent', 6]),

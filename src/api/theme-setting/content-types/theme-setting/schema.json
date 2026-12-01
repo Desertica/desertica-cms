@@ -5,7 +5,7 @@
     "singularName": "theme-setting",
     "pluralName": "theme-settings",
     "displayName": "Sitio — Colores y estilo",
-    "description": "Colors (light and dark), fonts, corner radius, header size and intro animation."
+    "description": "Colors (light and dark), fonts, header size and intro animation."
   },
   "options": {
     "draftAndPublish": false
@@ -53,18 +53,6 @@
         "system"
       ],
       "default": "radio-canada",
-      "required": true
-    },
-    "radius": {
-      "type": "enumeration",
-      "enum": [
-        "none",
-        "small",
-        "medium",
-        "large",
-        "full"
-      ],
-      "default": "medium",
       "required": true
     },
     "headerSize": {

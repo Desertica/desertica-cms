@@ -1087,7 +1087,6 @@
     },
     "fontSans": "radio-canada",
     "fontHeading": "radio-canada",
-    "radius": "medium",
     "headerSize": "standard",
     "introEnabled": true,
     "introAccent": "#5a6b3e",
