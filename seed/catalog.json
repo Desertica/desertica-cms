@@ -4782,18 +4782,18 @@
       }
     },
     {
-      "key": "checkout.billingLead",
+      "key": "checkout.receiptLead",
       "group": "checkout",
       "page": "booking",
       "section": "checkout",
-      "label": "Booking — Checkout · billing lead",
+      "label": "Booking — Checkout · receipt lead",
       "kind": "short",
       "i18n": {
         "en": {
-          "value": "Choose a boleta (receipt) or a factura (invoice, needs a RUC)."
+          "value": "We email you your electronic receipt."
         },
         "es": {
-          "value": "Elige boleta o factura (la factura requiere RUC)."
+          "value": "Te enviamos tu boleta electrónica a tu correo."
         }
       }
     },
